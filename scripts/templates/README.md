@@ -2,7 +2,7 @@
 
 Finds guns, knives and other threats in baggage X-rays, and helps decide which bags a person should open. Built by [Srikar Setty](https://github.com/srikar1209), MS student in Data Analytics and Computational Social Science at UMass Amherst.
 
-**Live demo:** [srikarsetty.us/xray-threat-detection](https://srikarsetty.us/xray-threat-detection/) (runs the small model in your browser, about 18 MB to load)
+**Live demo:** [srikar1209.github.io/xray-threat-detection](https://srikar1209.github.io/xray-threat-detection/) (runs the small model in your browser, about 18 MB to load)
 
 ## Motivation
 
@@ -157,7 +157,7 @@ python -m http.server 9000 -d ui/web
 
 Open http://127.0.0.1:9000.
 
-<a href="https://srikarsetty.us/xray-threat-detection/"><img src="images/demo.png" width="600" alt="The browser page"></a>
+<a href="https://srikar1209.github.io/xray-threat-detection/"><img src="images/demo.png" width="600" alt="The browser page"></a>
 
 See [docs/APP_GUIDE.md](docs/APP_GUIDE.md) for the app, the API and the limits.
 

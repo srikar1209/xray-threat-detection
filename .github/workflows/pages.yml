@@ -1,4 +1,4 @@
-# Puts the browser page (ui/web) online with GitHub Pages: https://srikarsetty.us/xray-threat-detection/
+# Puts the browser page (ui/web) online with GitHub Pages: https://srikar1209.github.io/xray-threat-detection/
 # Runs when a file of the page changes, or by hand from the Actions tab.
 name: pages
 
