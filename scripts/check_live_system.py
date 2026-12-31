@@ -1,6 +1,6 @@
 """Run the real live system (ONNX, own bag cut, three looks) on the original pictures and compare with the PyTorch study.
 
-Needs the original pictures: python scripts/full_bags.py
+Needs the original pictures: python scripts/save_full_bags.py
 """
 import json
 import sys
@@ -11,7 +11,7 @@ import numpy as np
 
 sys.path.insert(0, ".")
 from xray_threat.bagcrop import bag_window, cut  # noqa: E402
-from xray_threat.evaluate_multi import score  # noqa: E402
+from xray_threat.evaluate import score  # noqa: E402
 from xray_threat.inspector import Inspector  # noqa: E402
 from xray_threat.loader import load_index  # noqa: E402
 

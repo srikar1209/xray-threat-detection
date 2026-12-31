@@ -1,4 +1,4 @@
-# everything: data, training, evaluation
+# Everything: data, training, tests, rebuilding the results
 torch
 torchvision
 ultralytics>=8.3
@@ -15,4 +15,4 @@ matplotlib
 pyyaml
 requests
 pyarrow
--r requirements-serve.txt
+-r ui/requirements.txt

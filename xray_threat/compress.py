@@ -106,7 +106,7 @@ def speed(path, size, threads, n=60):
 
 
 def main():
-    from .evaluate_multi import score
+    from .evaluate import score
     from .infer import size_of
 
     ap = argparse.ArgumentParser()

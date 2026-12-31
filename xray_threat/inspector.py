@@ -13,8 +13,7 @@ import numpy as np
 
 from .bagcrop import bag_window, cut, from_window
 from .drift import DriftCheck, describe
-from .detector import tidy
-from .fusion import FLIPS, fuse, unflip
+from .fusion import FLIPS, fuse, tidy, unflip
 
 COLORS = {"clear": (60, 160, 60), "review": (0, 150, 230), "alarm": (40, 40, 220)}      # BGR
 SEG, PAD = 96, 0.12

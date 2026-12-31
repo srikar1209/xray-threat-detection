@@ -1,17 +1,4 @@
-"""Calibration: make the scores honest, and check if that lowers false alarms.
-
-Two facts to know before reading the results:
-
-1. One global temperature makes the scores honest ("0.8 means right 80% of the
-   time"), but it does not change their ORDER. So it cannot lower the false
-   alarm rate at a fixed recall. Only a method that changes the order can:
-   per-class calibration, or a second look at the bag (second_look.py).
-
-2. Every PIDray "easy" bag holds one threat, so there are no clean bags from the
-   same scanner. We use the rest of the bag: a box that does not touch the real
-   threat is a false alarm. `false alarm rate` = share of bags with such a box
-   above the threshold. We also test real clean bags from another scanner (DvXray).
-"""
+"""Honest scores and the clear, review, alarm limits for the main detector. Learned on val, measured on test."""
 from __future__ import annotations
 
 import argparse
@@ -21,9 +8,8 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import minimize
 
-from . import CLASSES
 from .metrics import expected_calibration_error, iou_matrix
-from .predict import ground_truth
+from .taxonomy import ANNOTATED, CLASSES, SOURCES, THREATS
 
 EPS = 1e-5
 
@@ -42,133 +28,100 @@ def nll(p, y):
     return -np.mean(y * np.log(p) + (1 - y) * np.log(1 - p))
 
 
-class Calibrator:
-    """kind='temperature': p = sigmoid(z / T).  kind='per_class': p = sigmoid(a_c * z + b_c)."""
-
-    def __init__(self, kind, params):
-        self.kind, self.params = kind, params
-
-    @classmethod
-    def fit(cls, kind, scores, labels, hit):
-        z, y = logit(scores), np.asarray(hit, float)
-        if kind == "none":
-            return cls(kind, {})
-        if kind == "temperature":
-            r = minimize(lambda t: nll(sigmoid(z / np.exp(t[0])), y), [0.0], method="Nelder-Mead")
-            return cls(kind, {"T": float(np.exp(r.x[0]))})
-        g = minimize(lambda w: nll(sigmoid(w[0] * z + w[1]), y), [1.0, 0.0], method="Nelder-Mead").x
-        params = {}
-        for c in CLASSES:
-            m = np.asarray(labels) == c
-            # Pull each class towards the shared fit, because val is small.
-            f = lambda w: (nll(sigmoid(w[0] * z[m] + w[1]), y[m]) if m.any() else 0) + 0.02 * np.sum((w - g) ** 2)
-            params[c] = minimize(f, g, method="Nelder-Mead").x.round(5).tolist()
-        return cls(kind, params)
-
-    def __call__(self, scores, labels):
-        z = logit(scores)
-        if self.kind == "none":
-            return np.asarray(scores, float)
-        if self.kind == "temperature":
-            return sigmoid(z / self.params["T"])
-        ab = np.array([self.params[c] for c in labels]).reshape(-1, 2)
-        return sigmoid(ab[:, 0] * z + ab[:, 1])
+def known_classes(row):
+    """Classes that we can check on this bag. A clean bag holds no threat at all, so there every threat box is wrong."""
+    return set(ANNOTATED[row["source"]]) | (set(THREATS) if not row["objects"] else set())
 
 
-def box_table(preds, gts, min_score=0.01):
-    """One row per box: score, label, is it a correct detection?"""
+def table(rows, preds, min_score=0.01):
+    """One row per box of a class that this scanner's dataset labels: score, class, correct or not."""
     s, l, y = [], [], []
-    for img, gt in gts.items():
-        p = preds[img]
-        if not p["boxes"]:
-            continue
-        iou = iou_matrix(p["boxes"], gt["boxes"]) if gt["boxes"] else np.zeros((len(p["boxes"]), 1))
-        for k, sc in enumerate(p["scores"]):
-            if sc >= min_score:
-                same = [g for g, lab in enumerate(gt["labels"]) if lab == p["labels"][k]]
-                s.append(sc)
-                l.append(p["labels"][k])
-                y.append(bool(same) and iou[k, same].max() >= 0.5)
-    return np.array(s), np.array(l), np.array(y)
+    for r, p in zip(rows, preds):
+        known = known_classes(r)
+        gt = [(o["label"], o["box"]) for o in r["objects"]]
+        iou = iou_matrix(p["boxes"], [b for _, b in gt]) if gt and p["boxes"] else None
+        used = set()
+        for k, (lab, sc) in enumerate(zip(p["labels"], p["scores"])):       # already sorted by score
+            if sc < min_score or lab not in known:
+                continue
+            hit = [g for g in range(len(gt)) if gt[g][0] == lab and g not in used and iou[k, g] >= 0.5] if iou is not None else []
+            if hit:
+                used.add(max(hit, key=lambda g: iou[k, g]))
+            s.append(sc)
+            l.append(lab)
+            y.append(bool(hit))
+    return np.array(s), np.array(l), np.array(y, float)
 
 
-def bag_scores(preds, gts, cal):
-    """Per bag: best score on the real threat, best score somewhere else in the bag."""
-    hit, other = [], []
-    for img, gt in gts.items():
-        p = preds[img]
-        h = o = 0.0
-        if p["boxes"]:
-            q = cal(p["scores"], p["labels"])
-            b = np.array(p["boxes"])
-            if gt["boxes"]:
-                g = np.array(gt["boxes"])
-                on = iou_matrix(b, g).max(1) >= 0.5
-                iw = np.clip(np.minimum(b[:, None, 2], g[None, :, 2]) - np.maximum(b[:, None, 0], g[None, :, 0]), 0, None)
-                ih = np.clip(np.minimum(b[:, None, 3], g[None, :, 3]) - np.maximum(b[:, None, 1], g[None, :, 1]), 0, None)
-                area = np.maximum((b[:, 2] - b[:, 0]) * (b[:, 3] - b[:, 1]), 1e-6)
-                off = ((iw * ih).max(1) / area) < 0.1
-                h = q[on].max() if on.any() else 0.0
-                o = q[off].max() if off.any() else 0.0
-            else:
-                o = q.max()
-        hit.append(h)
-        other.append(o)
-    return np.array(hit), np.array(other)
+def fit(s, l, y):
+    """p = sigmoid(a * logit(score) + b), one (a, b) per class, pulled towards the shared fit."""
+    z = logit(s)
+    g = minimize(lambda w: nll(sigmoid(w[0] * z + w[1]), y), [1.0, 0.0], method="Nelder-Mead").x
+    out = {}
+    for c in CLASSES:
+        m = l == c
+        f = lambda w: (nll(sigmoid(w[0] * z[m] + w[1]), y[m]) if m.sum() > 20 else 0) + 0.02 * np.sum((w - g) ** 2)
+        out[c] = minimize(f, g, method="Nelder-Mead").x.round(5).tolist()
+    return out
 
 
-def threshold_at_recall(hit, recall):
-    """Highest threshold that still flags `recall` of the threats."""
-    return float(np.quantile(hit, 1 - recall, method="lower"))
+def apply(cal, s, l):
+    if len(s) == 0:
+        return np.zeros(0)
+    ab = np.array([cal[c] for c in l])
+    return sigmoid(ab[:, 0] * logit(s) + ab[:, 1])
+
+
+def bag_view(rows, preds, cal):
+    """Per picture: best calibrated threat score (this decides, as in the live system), and best score on a real threat."""
+    top, on = np.zeros(len(rows)), np.full(len(rows), np.nan)
+    for i, (r, p) in enumerate(zip(rows, preds)):
+        k = [j for j, l in enumerate(p["labels"]) if l in THREATS]
+        q = apply(cal, [p["scores"][j] for j in k], [p["labels"][j] for j in k])
+        top[i] = q.max() if len(q) else 0
+        real = [o["box"] for o in r["objects"] if o["label"] in THREATS]
+        if real:
+            on[i] = 0
+            if k:                                              # any threat label counts, the box must be on the real item
+                hit = iou_matrix([p["boxes"][j] for j in k], real).max(1) >= 0.5
+                on[i] = q[hit].max() if hit.any() else 0
+    return top, on
 
 
 def main():
+    from .loader import load_index       # needs PyTorch, the functions above do not
+
     ap = argparse.ArgumentParser()
-    ap.add_argument("--run", required=True, help="folder with pred_val.json and pred_test.json")
-    ap.add_argument("--work", default="data/work")
-    ap.add_argument("--external", default="data/external")
-    ap.add_argument("--out", default="results/calibration.json")
+    ap.add_argument("--run", required=True)
+    ap.add_argument("--suffix", default="_flips")
+    ap.add_argument("--clear-recall", type=float, default=0.98, help="share of bags with a threat that must not be cleared (val)")
+    ap.add_argument("--alarm-false", type=float, default=0.02, help="share of clean bags that may alarm (val)")
+    ap.add_argument("--detector", required=True, help="ONNX file name for the service")
+    ap.add_argument("--save", default="models/inspector.json")
+    ap.add_argument("--out", default="results/triage.json")
     a = ap.parse_args()
-    run, work = Path(a.run), Path(a.work)
-    records = json.loads((work / "records.json").read_text())
-    splits = json.loads((work / "splits.json").read_text())
-    G = {s: ground_truth(records, splits[s]) for s in ("val", "test")}
-    P = {s: json.loads((run / f"pred_{s}.json").read_text()) for s in G}
-    clean = None
-    if (run / "pred_dvxray.json").exists():
-        clean = (json.loads((run / "pred_dvxray.json").read_text()),
-                 json.loads((Path(a.external) / "dvxray.json").read_text()))
-
-    sv, lv, yv = box_table(P["val"], G["val"])
-    st, lt, yt = box_table(P["test"], G["test"])
-    report = {"run": run.name, "methods": {}}
-    for kind in ("none", "temperature", "per_class"):
-        cal = Calibrator.fit(kind, sv, lv, yv)
-        hv, _ = bag_scores(P["val"], G["val"], cal)
-        ht, ot = bag_scores(P["test"], G["test"], cal)
-        row = {"ece_test": round(expected_calibration_error(cal(st, lt), yt), 4),
-               "nll_test": round(float(nll(cal(st, lt), yt)), 4)}
-        if kind == "temperature":
-            row["T"] = round(cal.params["T"], 3)
-        for target in (0.95, 0.90, 0.80):
-            thr = threshold_at_recall(hv, target)
-            row[f"at_{int(target * 100)}"] = {
-                "threshold": round(thr, 5), "test_recall": round(float((ht >= thr).mean()), 4),
-                "false_alarm_rate": round(float((ot >= thr).mean()), 4) if thr > 0 else 1.0}
-            if clean:
-                _, oc = bag_scores(clean[0], clean[1], cal)
-                row[f"at_{int(target * 100)}"]["false_alarm_rate_clean_bags_other_scanner"] = \
-                    round(float((oc >= thr).mean()), 4) if thr > 0 else 1.0
-        # Same recall on test itself: a fair picture of ranking quality, free of threshold luck.
-        far = {}
-        for target in (0.95, 0.90, 0.80):
-            thr = threshold_at_recall(ht, target)
-            far[str(target)] = round(float((ot >= thr).mean()), 4) if thr > 0 else 1.0
-        row["far_at_exact_test_recall"] = far
-        report["methods"][kind] = row
-
-    Path(a.out).write_text(json.dumps(report, indent=1))
-    print(json.dumps(report, indent=1))
+    R = {s: load_index(split=s) for s in ("val", "test")}
+    P = {s: json.loads((Path(a.run) / f"pred_{s}{a.suffix}.json").read_text()) for s in R}
+    sv, st = table(R["val"], P["val"]), table(R["test"], P["test"])
+    cal = fit(*sv)
+    q = apply(cal, st[0], st[1])
+    rep = {"calibration_error": {"raw": round(expected_calibration_error(st[0], st[2]), 4), "calibrated": round(expected_calibration_error(q, st[2]), 4)}}
+    top, on = bag_view(R["val"], P["val"], cal)
+    has, clean = ~np.isnan(on), np.array([not r["objects"] for r in R["val"]])
+    low = float(np.quantile(top[has], 1 - a.clear_recall, method="lower"))
+    high = max(low, float(np.quantile(top[clean], 1 - a.alarm_false, method="higher")) + 1e-6)
+    top, on = bag_view(R["test"], P["test"], cal)
+    has, clean = ~np.isnan(on), np.array([not r["objects"] for r in R["test"]])
+    src = np.array([r["source"] for r in R["test"]])
+    share = lambda x: {"clear": round(float((x < low).mean()), 4), "review": round(float(((x >= low) & (x < high)).mean()), 4),
+                       "alarm": round(float((x >= high).mean()), 4), "bags": int(len(x))}
+    rep |= {"low": low, "high": high, "clear_recall_target": a.clear_recall, "bags_with_threat": share(top[has]),
+            "real_item_marked": round(float((on[has] >= low).mean()), 4), "clean_bags": share(top[clean]),
+            "bags_with_threat_by_scanner": {s: share(top[has & (src == s)]) for s in SOURCES if (has & (src == s)).sum() > 20}}
+    Path(a.save).write_text(json.dumps({"detector": a.detector, "segmenter": "segmenter.onnx", "drift": "drift.json", "classes": CLASSES,
+                                        "threats": THREATS, "calibration": cal, "low": low, "high": high}, indent=1))
+    Path(a.out).write_text(json.dumps(rep, indent=1))
+    print(json.dumps(rep, indent=1))
 
 
 if __name__ == "__main__":

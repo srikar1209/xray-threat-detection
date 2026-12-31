@@ -1,6 +1,6 @@
 """Version 3 of the data: seven datasets, sharper pictures, many more training bags.
 
-What is new against multi_data.py:
+What is new against datasets.py (version 2):
   - cut to the bag first, then shrink. Small items keep their detail
   - PIXray: 5,046 scans with 15,217 outlined items
   - every free training bag of HiXray, and every free clean bag of DvXray
@@ -27,7 +27,7 @@ import cv2
 import numpy as np
 
 from .bagcrop import bag_window, cut, to_window
-from .multi_data import HF, REMOTE, WEB, block_of, choose, fetch_file, fetch_zip, pair_id, resplit
+from .datasets import HF, REMOTE, WEB, block_of, choose, fetch_file, fetch_zip, pair_id, resplit
 from .taxonomy import ANNOTATED, CLASSES, LABELS, SOURCES
 
 SIDE = 704

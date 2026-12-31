@@ -13,7 +13,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from .evaluate_multi import score
+from .evaluate import score
 from .infer import load_model, predict, size_of
 from .loader import load_index
 

@@ -9,14 +9,14 @@ if not all(Path("models", f).exists() for f in ("inspector.json", "segmenter.onn
 
 from fastapi.testclient import TestClient
 
-from api.main import app
+from ui.api import app
 
 client = TestClient(app)
 
 
 @pytest.fixture(autouse=True)
 def own_log_folder(tmp_path, monkeypatch):
-    monkeypatch.setattr("api.main.LOG", tmp_path)
+    monkeypatch.setattr("ui.api.LOG", tmp_path)
     return tmp_path
 
 
@@ -45,7 +45,7 @@ def test_photo_from_no_scanner_is_never_cleared():
     assert r["unknown_scanner"] and r["decision"] != "clear"
 
 
-@pytest.mark.parametrize("path", sorted(Path("assets/examples").glob("*.*g")), ids=lambda p: p.stem)
+@pytest.mark.parametrize("path", sorted(Path("ui/web/examples").glob("*.*g")), ids=lambda p: p.stem)
 def test_examples_give_boxes_inside_the_image(path):
     img = cv2.imread(str(path))
     r = client.post("/predict", files={"file": (path.name, path.read_bytes())}).json()

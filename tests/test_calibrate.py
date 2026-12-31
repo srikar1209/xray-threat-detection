@@ -2,9 +2,10 @@ import pytest
 import numpy as np
 
 pytest.importorskip("scipy")          # not in the small install for the API
-from xray_threat import CLASSES
-from xray_threat.calibrate import Calibrator, bag_scores, sigmoid, threshold_at_recall
+from xray_threat.calibrate import sigmoid
 from xray_threat.metrics import expected_calibration_error
+from xray_threat.rare_items import CLASSES
+from xray_threat.rare_items.calibrate import Calibrator, bag_scores, threshold_at_recall
 
 
 def fake(n=4000, seed=0):

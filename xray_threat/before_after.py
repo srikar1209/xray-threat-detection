@@ -13,9 +13,9 @@ from pathlib import Path
 
 import numpy as np
 
-from . import CLASSES as V1
+from .rare_items import CLASSES as V1
 from .bagcrop import to_window
-from .evaluate_multi import by_source, split_by_class
+from .evaluate import by_source, split_by_class
 from .infer import load_model, predict
 from .loader import V2, load_index
 from .metrics import average_precision

@@ -30,7 +30,7 @@ def test_different_classes_do_not_merge():
 
 
 def test_tidy_hides_repeat_boxes_but_keeps_other_items():
-    from xray_threat.detector import tidy
+    from xray_threat.fusion import tidy
 
     items = [{"label": "Gun", "probability": 0.9, "box": [0, 0, 100, 100]},
              {"label": "Gun", "probability": 0.4, "box": [0, 0, 60, 60]},          # part of the same gun

@@ -1,10 +1,20 @@
-data/
+# Data files (30 GB, see data/README.md)
+data/*
+!data/README.md
+
+# Training runs and logs
 runs/
 logs/
-__pycache__/
-.pytest_cache/
-*.pt
-!models/*.pt
-models/frcnn_mobilenet320_coco.pt
 models/*.state.pt
+models/frcnn_mobilenet320_coco.pt
+/*.pt
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+
+# Mac
 .DS_Store

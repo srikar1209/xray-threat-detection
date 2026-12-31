@@ -1,7 +1,8 @@
 import numpy as np
 
-from xray_threat import CLASSES, RARE, UNSEEN
-from xray_threat.data import make_groups, make_splits, yolo_line
+from xray_threat.datasets import make_groups
+from xray_threat.rare_items import CLASSES, RARE, UNSEEN
+from xray_threat.rare_items.data import make_splits, yolo_line
 
 CFG = {"val_per_class": 10, "test_common": 20, "train_common": 40, "train_rare": 15}
 

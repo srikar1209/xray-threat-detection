@@ -1,7 +1,8 @@
 import cv2
 import numpy as np
 
-from xray_threat.synth import blend, cut_out, quality, thickness, transform
+from xray_threat.rare_items.make_synthetic import blend, quality
+from xray_threat.synth import cut_out, thickness, transform
 
 
 def test_physics_blend_is_beer_lambert():

@@ -40,3 +40,25 @@ def fuse(views: list[dict], iou_thr=0.55) -> dict:
     out.sort(key=lambda r: -r[0])
     return {"boxes": [r[2].round(2).tolist() for r in out], "scores": [round(float(r[0]), 5) for r in out],
             "labels": [r[1] for r in out]}
+
+
+def tidy(items: list[dict]) -> list[dict]:
+    """Drop repeat boxes on the same item, so people see one box. The decision is not affected.
+
+    A weaker box goes away if it has the same label and mostly covers a stronger one,
+    or if it has another label but almost the same outline.
+    """
+    kept = []
+    for d in items:
+        a = d["box"]
+        repeat = False
+        for k in kept:
+            b = k["box"]
+            inter = max(0, min(a[2], b[2]) - max(a[0], b[0])) * max(0, min(a[3], b[3]) - max(a[1], b[1]))
+            size = lambda q: max((q[2] - q[0]) * (q[3] - q[1]), 1e-6)
+            iou = inter / (size(a) + size(b) - inter)
+            inside = inter / min(size(a), size(b))
+            repeat |= (inside > 0.7) if d["label"] == k["label"] else iou > 0.7
+        if not repeat:
+            kept.append(d)
+    return kept

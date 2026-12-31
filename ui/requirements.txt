@@ -1,0 +1,10 @@
+# Only what the app, the API and the tests need (no PyTorch)
+numpy
+opencv-python-headless
+onnxruntime
+fastapi
+uvicorn
+python-multipart
+httpx
+gradio
+pytest

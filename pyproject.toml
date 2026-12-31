@@ -1,0 +1,12 @@
+[project]
+name = "xray-threat-detection"
+version = "3.0.0"
+description = "Finds threats in baggage X-rays and decides clear, review or alarm"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "AGPL-3.0" }
+authors = [{ name = "Srikar Setty" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
