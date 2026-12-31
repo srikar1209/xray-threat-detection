@@ -4,6 +4,8 @@ Finds guns, knives and other threats in baggage X-rays, and helps decide which b
 
 **Live demo:** [srikar1209.github.io/xray-threat-detection](https://srikar1209.github.io/xray-threat-detection/) (runs the small model in your browser, about 18 MB to load)
 
+**Project page:** [srikarsetty.us](https://srikarsetty.us)
+
 ## Motivation
 
 A model can look great on one X-ray scanner and fail on the next one. My first version did: 77% on the scanner it learned from, and only 5% to 26% on five others. Every scanner has its own colors, and every public dataset labels different items.
