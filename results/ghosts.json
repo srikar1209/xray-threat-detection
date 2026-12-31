@@ -1,0 +1,196 @@
+{
+ "v2": {
+  "hidden_bags": 450,
+  "hidden": {
+   "Bullet": 0.6346,
+   "sixray": 0.38,
+   "all": 0.4733,
+   "Hammer": 0.8462,
+   "Screwdriver": 0.0192,
+   "Baton": 0.549,
+   "Handcuffs": 1.0,
+   "Dart": 0.0392,
+   "Lighter": 0.1569,
+   "Gun": 0.8,
+   "opixray": 0.5667,
+   "Wrench": 0.3,
+   "Pliers": 0.4333,
+   "clcxray": 0.4733
+  },
+  "ghosts": {
+   "by_scanner": {
+    "pidray": 0.0,
+    "sixray": 0.3169,
+    "opixray": 0.0462,
+    "clcxray": 0.2901,
+    "dvxray": 0.0467,
+    "hixray": 0.02
+   },
+   "mean": 0.2177,
+   "bags_by_item": {
+    "Bullet": 413,
+    "Baton": 176,
+    "Handcuffs": 114,
+    "Hammer": 83,
+    "Gun": 16,
+    "Lighter": 10
+   }
+  }
+ },
+ "before": {
+  "hidden_bags": 450,
+  "hidden": {
+   "Bullet": 0.8846,
+   "sixray": 0.8933,
+   "all": 0.9311,
+   "Hammer": 0.9808,
+   "Screwdriver": 0.9423,
+   "Baton": 0.9608,
+   "Handcuffs": 1.0,
+   "Dart": 0.9216,
+   "Lighter": 0.7255,
+   "Gun": 1.0,
+   "opixray": 0.9467,
+   "Wrench": 1.0,
+   "Pliers": 0.9667,
+   "clcxray": 0.9533
+  },
+  "ghosts": {
+   "by_scanner": {
+    "pidray": 0.0892,
+    "sixray": 0.9679,
+    "opixray": 0.7005,
+    "clcxray": 0.7365,
+    "dvxray": 0.0013,
+    "hixray": 0.0295,
+    "pixray": 0.0014
+   },
+   "mean": 0.8016,
+   "bags_by_item": {
+    "Lighter": 1741,
+    "Dart": 1322,
+    "Screwdriver": 1255,
+    "Bullet": 1134,
+    "Baton": 1043,
+    "Hammer": 789
+   }
+  }
+ },
+ "v3": {
+  "hidden_bags": 450,
+  "hidden": {
+   "Bullet": 0.7308,
+   "sixray": 0.6533,
+   "all": 0.8044,
+   "Hammer": 0.8269,
+   "Screwdriver": 0.8462,
+   "Baton": 0.7451,
+   "Handcuffs": 0.9804,
+   "Dart": 0.7255,
+   "Lighter": 0.451,
+   "Gun": 1.0,
+   "opixray": 0.8933,
+   "Wrench": 1.0,
+   "Pliers": 0.9667,
+   "clcxray": 0.8667
+  },
+  "ghosts": {
+   "by_scanner": {
+    "pidray": 0.0058,
+    "sixray": 0.0236,
+    "opixray": 0.0079,
+    "clcxray": 0.0283,
+    "dvxray": 0.0008,
+    "hixray": 0.007,
+    "pixray": 0.0
+   },
+   "mean": 0.0199,
+   "bags_by_item": {
+    "Lighter": 19,
+    "Dart": 18,
+    "Bullet": 12,
+    "Handcuffs": 9,
+    "Screwdriver": 8,
+    "Baton": 6
+   }
+  }
+ },
+ "small_before": {
+  "hidden_bags": 450,
+  "hidden": {
+   "Bullet": 0.8269,
+   "sixray": 0.8,
+   "all": 0.8778,
+   "Hammer": 0.9423,
+   "Screwdriver": 0.9423,
+   "Baton": 0.8627,
+   "Handcuffs": 1.0,
+   "Dart": 0.8039,
+   "Lighter": 0.5882,
+   "Gun": 1.0,
+   "opixray": 0.9133,
+   "Wrench": 1.0,
+   "Pliers": 0.9333,
+   "clcxray": 0.92
+  },
+  "ghosts": {
+   "by_scanner": {
+    "pidray": 0.0642,
+    "sixray": 0.9486,
+    "opixray": 0.4037,
+    "clcxray": 0.7789,
+    "dvxray": 0.0017,
+    "hixray": 0.067,
+    "pixray": 0.0084
+   },
+   "mean": 0.7104,
+   "bags_by_item": {
+    "Bullet": 1078,
+    "Lighter": 968,
+    "Screwdriver": 914,
+    "Dart": 751,
+    "Baton": 484,
+    "Hammer": 324
+   }
+  }
+ },
+ "small": {
+  "hidden_bags": 450,
+  "hidden": {
+   "Bullet": 0.6731,
+   "sixray": 0.5667,
+   "all": 0.7133,
+   "Hammer": 0.7692,
+   "Screwdriver": 0.6923,
+   "Baton": 0.6078,
+   "Handcuffs": 1.0,
+   "Dart": 0.4314,
+   "Lighter": 0.3725,
+   "Gun": 0.9667,
+   "opixray": 0.8133,
+   "Wrench": 1.0,
+   "Pliers": 0.9333,
+   "clcxray": 0.76
+  },
+  "ghosts": {
+   "by_scanner": {
+    "pidray": 0.0108,
+    "sixray": 0.0364,
+    "opixray": 0.0118,
+    "clcxray": 0.0208,
+    "dvxray": 0.0008,
+    "hixray": 0.0095,
+    "pixray": 0.0042
+   },
+   "mean": 0.023,
+   "bags_by_item": {
+    "Dart": 30,
+    "Bullet": 20,
+    "Lighter": 19,
+    "Screwdriver": 11,
+    "Gun": 6,
+    "Pliers": 4
+   }
+  }
+ }
+}

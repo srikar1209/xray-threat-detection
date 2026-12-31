@@ -1,0 +1,18 @@
+# Small setup. This is the one behind the numbers in the README.
+# Runs on 2 CPU cores, no GPU.
+seed: 0
+data:
+  source: hf://datasets/Voxel51/PIDray     # public copy of the PIDray "easy" test split
+  block_size: 25          # images next to each other in the scan order stay in one split
+  dup_similarity: 0.95    # blocks that share a near-duplicate image are merged
+  train_common: 200       # images per common class
+  train_rare: 50          # images per rare class (Gun, Bullet)
+  val_per_class: 40
+  test_common: 100        # rare classes: every image left over goes to test
+synth:
+  per_rare_class: 150
+train:
+  model: yolo11n.pt
+  imgsz: 352
+  batch: 16
+  steps: 1500             # same number of steps for every arm, so the comparison is fair

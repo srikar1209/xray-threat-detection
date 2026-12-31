@@ -1,0 +1,46 @@
+{
+ "name": "s640",
+ "model": "yolo11s",
+ "imgsz": 640,
+ "steps": 68259,
+ "batch": 32,
+ "seed": 0,
+ "train_images": 91068,
+ "different_images_used": 90967,
+ "samples": 2184288,
+ "sources": "all",
+ "partial_labels": true,
+ "device": "cuda",
+ "minutes": 480.0,
+ "loss": [
+  68250,
+  0.9627,
+  0.5759,
+  1.0725
+ ],
+ "fix": {
+  "name": "s640_fix",
+  "model": "yolo11s",
+  "imgsz": 640,
+  "steps": 1800,
+  "batch": 16,
+  "seed": 0,
+  "train_images": 91068,
+  "different_images_used": 22376,
+  "samples": 28800,
+  "sources": "all",
+  "partial_labels": true,
+  "clean_rule": true,
+  "rare_weight": 0.25,
+  "started_from": "runs/v3/s640/last.pt",
+  "head_only": true,
+  "device": "cpu",
+  "minutes": 74.1,
+  "loss": [
+   1800,
+   0.9402,
+   0.5686,
+   1.0677
+  ]
+ }
+}

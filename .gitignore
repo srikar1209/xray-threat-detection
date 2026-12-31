@@ -1,0 +1,10 @@
+data/
+runs/
+logs/
+__pycache__/
+.pytest_cache/
+*.pt
+!models/*.pt
+models/frcnn_mobilenet320_coco.pt
+models/*.state.pt
+.DS_Store

@@ -1,0 +1,51 @@
+{
+ "classes": [
+  "Gun",
+  "Bullet",
+  "Knife",
+  "Wrench",
+  "Pliers",
+  "Scissors",
+  "Hammer",
+  "Sprayer",
+  "Powerbank",
+  "Lighter"
+ ],
+ "test_bags": 9046,
+ "v1": {
+  "pidray": 0.7656,
+  "sixray": 0.1135,
+  "opixray": 0.0489,
+  "clcxray": 0.2576,
+  "dvxray": 0.1007,
+  "hixray": 0.1633,
+  "mean": 0.2416
+ },
+ "v2": {
+  "pidray": 0.7904,
+  "sixray": 0.4956,
+  "opixray": 0.7005,
+  "clcxray": 0.8018,
+  "dvxray": 0.4871,
+  "hixray": 0.396,
+  "mean": 0.6119
+ },
+ "v3": {
+  "pidray": 0.9594,
+  "sixray": 0.8027,
+  "opixray": 0.9354,
+  "clcxray": 0.9045,
+  "dvxray": 0.9228,
+  "hixray": 0.5521,
+  "mean": 0.8462
+ },
+ "v3_small": {
+  "pidray": 0.9462,
+  "sixray": 0.7485,
+  "opixray": 0.8834,
+  "clcxray": 0.8717,
+  "dvxray": 0.8501,
+  "hixray": 0.5178,
+  "mean": 0.803
+ }
+}

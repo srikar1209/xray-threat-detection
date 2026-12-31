@@ -1,0 +1,91 @@
+{
+ "train_outlines": 19545,
+ "weights_million": 0.87,
+ "minutes": 78.5,
+ "val": {
+  "whole_box": {
+   "mean_iou": 0.3954,
+   "share_above_0.75": 0.043
+  },
+  "otsu": {
+   "mean_iou": 0.4576,
+   "share_above_0.75": 0.1203
+  },
+  "unet": {
+   "mean_iou": 0.8838,
+   "share_above_0.75": 0.9278
+  },
+  "unet_by_scanner": {
+   "pidray": 0.8574,
+   "pixray": 0.8932
+  },
+  "unet_by_class": {
+   "Baton": 0.926,
+   "Bullet": 0.864,
+   "Dart": 0.8228,
+   "Firework": 0.8976,
+   "Gun": 0.9177,
+   "Hammer": 0.9125,
+   "Handcuffs": 0.9205,
+   "Knife": 0.8517,
+   "Lighter": 0.8968,
+   "Pliers": 0.8339,
+   "Powerbank": 0.9221,
+   "Scissors": 0.8432,
+   "Screwdriver": 0.8342,
+   "Sprayer": 0.9153,
+   "Wrench": 0.8982
+  }
+ },
+ "test": {
+  "whole_box": {
+   "mean_iou": 0.3849,
+   "share_above_0.75": 0.0354
+  },
+  "otsu": {
+   "mean_iou": 0.4642,
+   "share_above_0.75": 0.121
+  },
+  "unet": {
+   "mean_iou": 0.8782,
+   "share_above_0.75": 0.9206
+  },
+  "unet_by_scanner": {
+   "pidray": 0.8646,
+   "pixray": 0.8861
+  },
+  "unet_by_class": {
+   "Baton": 0.9318,
+   "Bullet": 0.8827,
+   "Dart": 0.8362,
+   "Firework": 0.8821,
+   "Gun": 0.9042,
+   "Hammer": 0.9146,
+   "Handcuffs": 0.8986,
+   "Knife": 0.8506,
+   "Lighter": 0.8612,
+   "Pliers": 0.8388,
+   "Powerbank": 0.9189,
+   "Scissors": 0.8522,
+   "Screwdriver": 0.8203,
+   "Sprayer": 0.913,
+   "Wrench": 0.8831
+  }
+ },
+ "onnx_max_difference": 8e-06,
+ "version2_on_the_same_test_items": {
+  "all": 0.8108,
+  "pidray": 0.8696,
+  "pixray": 0.7768
+ },
+ "change_vs_version2_ci95": {
+  "pidray": [
+   -0.0075,
+   -0.0026
+  ],
+  "pixray": [
+   0.1041,
+   0.1141
+  ]
+ }
+}

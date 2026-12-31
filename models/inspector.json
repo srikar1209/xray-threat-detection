@@ -1,0 +1,127 @@
+{
+ "detector": "detector_v3.onnx",
+ "segmenter": "segmenter.onnx",
+ "drift": "drift.json",
+ "classes": [
+  "Gun",
+  "Bullet",
+  "Knife",
+  "Scissors",
+  "Wrench",
+  "Pliers",
+  "Hammer",
+  "Screwdriver",
+  "Baton",
+  "Handcuffs",
+  "Dart",
+  "Firework",
+  "Sprayer",
+  "Lighter",
+  "Powerbank",
+  "Liquid",
+  "Laptop",
+  "Phone",
+  "Tablet",
+  "Cosmetic"
+ ],
+ "threats": [
+  "Gun",
+  "Bullet",
+  "Knife",
+  "Scissors",
+  "Wrench",
+  "Pliers",
+  "Hammer",
+  "Screwdriver",
+  "Baton",
+  "Handcuffs",
+  "Dart",
+  "Firework",
+  "Sprayer",
+  "Lighter"
+ ],
+ "calibration": {
+  "Gun": [
+   1.65325,
+   1.10721
+  ],
+  "Bullet": [
+   2.06999,
+   0.98681
+  ],
+  "Knife": [
+   1.67295,
+   1.49151
+  ],
+  "Scissors": [
+   1.55228,
+   1.48149
+  ],
+  "Wrench": [
+   1.59142,
+   1.18185
+  ],
+  "Pliers": [
+   1.48335,
+   1.27354
+  ],
+  "Hammer": [
+   1.88104,
+   0.72479
+  ],
+  "Screwdriver": [
+   1.81725,
+   1.25485
+  ],
+  "Baton": [
+   1.75314,
+   1.19399
+  ],
+  "Handcuffs": [
+   1.95721,
+   0.65669
+  ],
+  "Dart": [
+   1.83503,
+   1.32205
+  ],
+  "Firework": [
+   1.50341,
+   1.13474
+  ],
+  "Sprayer": [
+   1.40382,
+   0.94714
+  ],
+  "Lighter": [
+   1.47282,
+   1.32331
+  ],
+  "Powerbank": [
+   1.64098,
+   1.25635
+  ],
+  "Liquid": [
+   1.41237,
+   1.11583
+  ],
+  "Laptop": [
+   1.11078,
+   1.06514
+  ],
+  "Phone": [
+   1.62735,
+   1.32751
+  ],
+  "Tablet": [
+   1.34647,
+   0.11489
+  ],
+  "Cosmetic": [
+   1.66994,
+   1.20025
+  ]
+ },
+ "low": 0.010994676286087357,
+ "high": 0.6715079246358329
+}

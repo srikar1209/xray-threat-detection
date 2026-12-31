@@ -1,0 +1,63 @@
+{
+ "items": 14288,
+ "share": {
+  "found": 0.9138,
+  "missed": 0.0329,
+  "seen but not sure": 0.0279,
+  "box not tight": 0.0162,
+  "wrong name": 0.0092
+ },
+ "threat_boxes_drawn": {
+  "right": 7285,
+  "on nothing": 327,
+  "on a real item, wrong name or loose box": 380
+ },
+ "most_confused": [
+  {
+   "real": "Sprayer",
+   "said": "Liquid",
+   "times": 24
+  },
+  {
+   "real": "Powerbank",
+   "said": "Phone",
+   "times": 15
+  },
+  {
+   "real": "Wrench",
+   "said": "Pliers",
+   "times": 9
+  },
+  {
+   "real": "Liquid",
+   "said": "Sprayer",
+   "times": 9
+  },
+  {
+   "real": "Knife",
+   "said": "Scissors",
+   "times": 8
+  },
+  {
+   "real": "Knife",
+   "said": "Liquid",
+   "times": 5
+  },
+  {
+   "real": "Phone",
+   "said": "Powerbank",
+   "times": 5
+  },
+  {
+   "real": "Tablet",
+   "said": "Phone",
+   "times": 5
+  }
+ ],
+ "found_by_size": {
+  "small": 0.8312,
+  "medium": 0.9368,
+  "large": 0.9735
+ },
+ "threshold": 0.25
+}

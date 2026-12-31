@@ -1,0 +1,17 @@
+# Bigger setup for a free Colab T4. NOT the source of the README numbers.
+seed: 0
+data:
+  source: hf://datasets/Voxel51/PIDray
+  block_size: 25
+  dup_similarity: 0.95
+  train_common: 100000    # use everything that is not in val or test
+  train_rare: 50
+  val_per_class: 40
+  test_common: 100
+synth:
+  per_rare_class: 400
+train:
+  model: yolo11s.pt
+  imgsz: 640
+  batch: 16
+  steps: 12000

@@ -1,0 +1,16 @@
+{
+ "physics": {
+  "made": 300,
+  "outside_bag": 1647,
+  "not_visible": 1,
+  "covers_other_item": 487,
+  "too_big": 2
+ },
+ "naive": {
+  "made": 300,
+  "outside_bag": 1647,
+  "not_visible": 1,
+  "covers_other_item": 487,
+  "too_big": 2
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "with_mask": {
+  "labelled_classes": 11321,
+  "everyday_items_never_labelled": 4221,
+  "threats_never_labelled": 5853
+ },
+ "without_mask": {
+  "labelled_classes": 11067,
+  "everyday_items_never_labelled": 235,
+  "threats_never_labelled": 93
+ },
+ "phones_and_laptops_found_by_main_model": 161,
+ "checked_by_eye": {
+  "looked_at": 30,
+  "clearly_right": 25,
+  "not_sure": 5
+ }
+}

@@ -1,0 +1,42 @@
+[
+ {
+  "file": "1_pidray.jpg",
+  "scanner": "PIDray",
+  "truth": "Really inside: scissors"
+ },
+ {
+  "file": "2_sixray.jpg",
+  "scanner": "SIXray",
+  "truth": "Really inside: pliers"
+ },
+ {
+  "file": "3_opixray.jpg",
+  "scanner": "OPIXray",
+  "truth": "Really inside: scissors"
+ },
+ {
+  "file": "4_clcxray.jpg",
+  "scanner": "CLCXray",
+  "truth": "Really inside: knife, liquid, sprayer"
+ },
+ {
+  "file": "5_dvxray.jpg",
+  "scanner": "DvXray",
+  "truth": "Really inside: knife"
+ },
+ {
+  "file": "6_hixray.jpg",
+  "scanner": "HiXray",
+  "truth": "Really inside: laptop, phone, powerbank"
+ },
+ {
+  "file": "7_dvxray.jpg",
+  "scanner": "DvXray",
+  "truth": "Really inside: clean bag"
+ },
+ {
+  "file": "8_dvxray.jpg",
+  "scanner": "DvXray",
+  "truth": "Really inside: knife"
+ }
+]

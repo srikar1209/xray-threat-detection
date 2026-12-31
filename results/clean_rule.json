@@ -1,0 +1,22 @@
+{
+ "off": {
+  "clean_bags": 1353,
+  "false_boxes_per_100_clean_bags": {
+   "labelled_classes": 14.3,
+   "never_labelled_classes": 7.8
+  },
+  "bags_with_threat_found": 0.9115,
+  "clean_bags_stopped": 0.5292,
+  "mAP50": 0.4115
+ },
+ "on": {
+  "clean_bags": 1353,
+  "false_boxes_per_100_clean_bags": {
+   "labelled_classes": 12.2,
+   "never_labelled_classes": 2.7
+  },
+  "bags_with_threat_found": 0.906,
+  "clean_bags_stopped": 0.4819,
+  "mAP50": 0.4136
+ }
+}

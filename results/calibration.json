@@ -1,0 +1,87 @@
+{
+ "run": "yolo_physics_s1",
+ "methods": {
+  "none": {
+   "ece_test": 0.068,
+   "nll_test": 0.3482,
+   "at_95": {
+    "threshold": 0.00177,
+    "test_recall": 0.9383,
+    "false_alarm_rate": 0.9201,
+    "false_alarm_rate_clean_bags_other_scanner": 0.9967
+   },
+   "at_90": {
+    "threshold": 0.01787,
+    "test_recall": 0.8878,
+    "false_alarm_rate": 0.5701,
+    "false_alarm_rate_clean_bags_other_scanner": 0.8333
+   },
+   "at_80": {
+    "threshold": 0.15183,
+    "test_recall": 0.7777,
+    "false_alarm_rate": 0.1374,
+    "false_alarm_rate_clean_bags_other_scanner": 0.2167
+   },
+   "far_at_exact_test_recall": {
+    "0.95": 1.0,
+    "0.9": 0.6585,
+    "0.8": 0.19
+   }
+  },
+  "temperature": {
+   "ece_test": 0.0355,
+   "nll_test": 0.3265,
+   "T": 1.399,
+   "at_95": {
+    "threshold": 0.01068,
+    "test_recall": 0.9383,
+    "false_alarm_rate": 0.9201,
+    "false_alarm_rate_clean_bags_other_scanner": 0.9967
+   },
+   "at_90": {
+    "threshold": 0.05397,
+    "test_recall": 0.8878,
+    "false_alarm_rate": 0.5701,
+    "false_alarm_rate_clean_bags_other_scanner": 0.8333
+   },
+   "at_80": {
+    "threshold": 0.22624,
+    "test_recall": 0.7777,
+    "false_alarm_rate": 0.1374,
+    "false_alarm_rate_clean_bags_other_scanner": 0.2167
+   },
+   "far_at_exact_test_recall": {
+    "0.95": 1.0,
+    "0.9": 0.6585,
+    "0.8": 0.19
+   }
+  },
+  "per_class": {
+   "ece_test": 0.0244,
+   "nll_test": 0.2974,
+   "at_95": {
+    "threshold": 0.00633,
+    "test_recall": 0.9327,
+    "false_alarm_rate": 0.8822,
+    "false_alarm_rate_clean_bags_other_scanner": 0.9867
+   },
+   "at_90": {
+    "threshold": 0.06194,
+    "test_recall": 0.8696,
+    "false_alarm_rate": 0.4993,
+    "false_alarm_rate_clean_bags_other_scanner": 0.74
+   },
+   "at_80": {
+    "threshold": 0.30181,
+    "test_recall": 0.7819,
+    "false_alarm_rate": 0.1381,
+    "false_alarm_rate_clean_bags_other_scanner": 0.2233
+   },
+   "far_at_exact_test_recall": {
+    "0.95": 1.0,
+    "0.9": 0.6718,
+    "0.8": 0.1823
+   }
+  }
+ }
+}

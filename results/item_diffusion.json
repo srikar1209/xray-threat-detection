@@ -1,0 +1,21 @@
+{
+ "rejected": 0,
+ "copy_test": {
+  "Gun": {
+   "new_items": 0.8159,
+   "real_items_never_seen": 0.9389
+  },
+  "Bullet": {
+   "new_items": 0.8993,
+   "real_items_never_seen": 0.9612
+  }
+ },
+ "paste": {
+  "made": 300,
+  "outside_bag": 1488,
+  "not_visible": 12,
+  "covers_other_item": 354,
+  "too_big": 1
+ },
+ "weights_million": 4.62
+}

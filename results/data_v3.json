@@ -1,0 +1,149 @@
+{
+ "bags": {
+  "pidray": {
+   "train": 7792,
+   "val": 463,
+   "test": 1200
+  },
+  "sixray": {
+   "test": 467,
+   "val": 242,
+   "train": 5934
+  },
+  "opixray": {
+   "test": 1776,
+   "val": 600,
+   "train": 6142
+  },
+  "clcxray": {
+   "test": 1203,
+   "val": 842,
+   "train": 7514
+  },
+  "dvxray": {
+   "test": 2400,
+   "val": 1600,
+   "train": 24282
+  },
+  "hixray": {
+   "train": 35539,
+   "val": 600,
+   "test": 2000
+  },
+  "pixray": {
+   "test": 718,
+   "train": 3865,
+   "val": 433
+  }
+ },
+ "total": {
+  "test": 9764,
+  "val": 4780,
+  "train": 91068
+ },
+ "clean_training_bags": 16952,
+ "train_boxes": {
+  "Gun": 4843,
+  "Bullet": 227,
+  "Knife": 16046,
+  "Scissors": 6161,
+  "Wrench": 3907,
+  "Pliers": 5721,
+  "Hammer": 2570,
+  "Screwdriver": 1287,
+  "Baton": 1579,
+  "Handcuffs": 343,
+  "Dart": 1297,
+  "Firework": 1273,
+  "Sprayer": 2499,
+  "Lighter": 3097,
+  "Powerbank": 18599,
+  "Liquid": 11942,
+  "Laptop": 7790,
+  "Phone": 42449,
+  "Tablet": 3866,
+  "Cosmetic": 7840
+ },
+ "dropped_from_training": {
+  "sixray augmented copy": 4152,
+  "sixray near copy of a val or test bag": 22,
+  "opixray near copy of a val or test bag": 367,
+  "clcxray near copy of a val or test bag": 5,
+  "dvxray near copy of a val or test bag": 1158,
+  "hixray near copy of a val or test bag": 156,
+  "pixray near copy of a val or test bag": 30
+ },
+ "bags_in_two_splits": 0,
+ "annotated": {
+  "pidray": [
+   "Gun",
+   "Bullet",
+   "Knife",
+   "Scissors",
+   "Wrench",
+   "Pliers",
+   "Hammer",
+   "Baton",
+   "Handcuffs",
+   "Sprayer",
+   "Lighter",
+   "Powerbank"
+  ],
+  "sixray": [
+   "Gun",
+   "Knife",
+   "Scissors",
+   "Wrench",
+   "Pliers"
+  ],
+  "opixray": [
+   "Knife",
+   "Scissors"
+  ],
+  "clcxray": [
+   "Knife",
+   "Scissors",
+   "Sprayer",
+   "Liquid"
+  ],
+  "dvxray": [
+   "Gun",
+   "Knife",
+   "Scissors",
+   "Wrench",
+   "Pliers",
+   "Hammer",
+   "Screwdriver",
+   "Baton",
+   "Dart",
+   "Firework",
+   "Sprayer",
+   "Lighter",
+   "Powerbank"
+  ],
+  "hixray": [
+   "Lighter",
+   "Powerbank",
+   "Liquid",
+   "Laptop",
+   "Phone",
+   "Tablet",
+   "Cosmetic"
+  ],
+  "pixray": [
+   "Gun",
+   "Knife",
+   "Scissors",
+   "Wrench",
+   "Pliers",
+   "Hammer",
+   "Screwdriver",
+   "Baton",
+   "Dart",
+   "Firework",
+   "Sprayer",
+   "Lighter",
+   "Powerbank"
+  ]
+ }
+}

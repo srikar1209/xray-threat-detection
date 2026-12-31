@@ -1,0 +1,16 @@
+{
+ "cores": 2,
+ "machine": "x86_64",
+ "full_ms": {
+  "median": 622.6,
+  "p95": 853.5
+ },
+ "full_int8_ms": {
+  "median": 493.7,
+  "p95": 662.8
+ },
+ "one_look_no_outline_ms": {
+  "median": 177.6,
+  "p95": 186.4
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "images": {
+  "pidray": {
+   "train": 7792,
+   "val": 463,
+   "test": 1200
+  },
+  "sixray": {
+   "train": 5939,
+   "val": 242,
+   "test": 467
+  },
+  "opixray": {
+   "train": 6122,
+   "val": 600,
+   "test": 1776
+  },
+  "clcxray": {
+   "train": 7513,
+   "val": 842,
+   "test": 1203
+  },
+  "dvxray": {
+   "train": 15234,
+   "val": 1600,
+   "test": 2400
+  },
+  "hixray": {
+   "train": 10372,
+   "val": 600,
+   "test": 2000
+  }
+ },
+ "total": {
+  "train": 52972,
+  "val": 4347,
+  "test": 9046
+ },
+ "train_boxes": {
+  "Gun": 4030,
+  "Bullet": 227,
+  "Knife": 13704,
+  "Scissors": 5418,
+  "Wrench": 3036,
+  "Pliers": 4975,
+  "Hammer": 1747,
+  "Screwdriver": 512,
+  "Baton": 865,
+  "Handcuffs": 343,
+  "Dart": 505,
+  "Firework": 535,
+  "Sprayer": 1754,
+  "Lighter": 2388,
+  "Powerbank": 6449,
+  "Liquid": 11942,
+  "Laptop": 2097,
+  "Phone": 12391,
+  "Tablet": 1084,
+  "Cosmetic": 2201
+ },
+ "annotated": {
+  "pidray": [
+   "Gun",
+   "Bullet",
+   "Knife",
+   "Scissors",
+   "Wrench",
+   "Pliers",
+   "Hammer",
+   "Baton",
+   "Handcuffs",
+   "Sprayer",
+   "Lighter",
+   "Powerbank"
+  ],
+  "sixray": [
+   "Gun",
+   "Knife",
+   "Scissors",
+   "Wrench",
+   "Pliers"
+  ],
+  "opixray": [
+   "Knife",
+   "Scissors"
+  ],
+  "clcxray": [
+   "Knife",
+   "Scissors",
+   "Sprayer",
+   "Liquid"
+  ],
+  "dvxray": [
+   "Gun",
+   "Knife",
+   "Scissors",
+   "Wrench",
+   "Pliers",
+   "Hammer",
+   "Screwdriver",
+   "Baton",
+   "Dart",
+   "Firework",
+   "Sprayer",
+   "Lighter",
+   "Powerbank"
+  ],
+  "hixray": [
+   "Lighter",
+   "Powerbank",
+   "Liquid",
+   "Laptop",
+   "Phone",
+   "Tablet",
+   "Cosmetic"
+  ]
+ },
+ "dropped_from_train": {
+  "sixray": {
+   "augmented_copy": 4162,
+   "near_copy_of_val_or_test": 7
+  },
+  "pidray": {
+   "near_copy_of_val_or_test": 0
+  },
+  "opixray": {
+   "near_copy_of_val_or_test": 387
+  },
+  "clcxray": {
+   "near_copy_of_val_or_test": 6
+  },
+  "dvxray": {
+   "near_copy_of_val_or_test": 766
+  },
+  "hixray": {
+   "near_copy_of_val_or_test": 28
+  }
+ },
+ "bags_in_two_splits": 0,
+ "clean_bags": {
+  "train": 7917,
+  "val": 873,
+  "test": 1353
+ }
+}

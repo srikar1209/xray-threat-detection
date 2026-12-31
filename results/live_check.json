@@ -1,0 +1,7 @@
+{
+ "bags": 900,
+ "mAP50_live": 0.9184,
+ "mAP50_study": 0.9175,
+ "same_decision": 0.9633,
+ "median_score_difference": 0.00121
+}

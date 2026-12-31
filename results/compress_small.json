@@ -1,0 +1,15 @@
+{
+ "imgsz": 512,
+ "bags": 1050,
+ "cores": 2,
+ "float32": {
+  "megabytes": 10.5,
+  "ms_model_only": 40.4,
+  "mAP50": 0.8421
+ },
+ "int8": {
+  "megabytes": 3.1,
+  "ms_model_only": 34.2,
+  "mAP50": 0.8426
+ }
+}

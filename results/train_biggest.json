@@ -1,0 +1,21 @@
+{
+ "name": "m640",
+ "model": "yolo11m",
+ "imgsz": 640,
+ "steps": 62844,
+ "batch": 16,
+ "seed": 0,
+ "train_images": 91068,
+ "different_images_used": 89188,
+ "samples": 1005504,
+ "sources": "all",
+ "partial_labels": true,
+ "device": "cuda",
+ "minutes": 480.0,
+ "loss": [
+  62800,
+  1.1289,
+  0.7433,
+  1.3326
+ ]
+}

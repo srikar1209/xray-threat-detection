@@ -1,0 +1,18 @@
+# everything: data, training, evaluation
+torch
+torchvision
+ultralytics>=8.3
+transformers>=4.49
+diffusers>=0.32
+peft>=0.14
+accelerate
+opencv-python-headless
+pycocotools
+onnx
+onnxslim
+scipy
+matplotlib
+pyyaml
+requests
+pyarrow
+-r requirements-serve.txt

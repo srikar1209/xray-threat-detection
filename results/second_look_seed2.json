@@ -1,0 +1,179 @@
+{
+ "one_look": {
+  "calibration": {
+   "Gun": [
+    0.80408,
+    1.19482
+   ],
+   "Bullet": [
+    1.01033,
+    0.76571
+   ],
+   "Knife": [
+    0.95858,
+    0.22491
+   ],
+   "Wrench": [
+    0.68967,
+    0.71942
+   ],
+   "Pliers": [
+    0.9393,
+    1.06576
+   ],
+   "Scissors": [
+    0.99931,
+    0.93734
+   ],
+   "Hammer": [
+    0.78536,
+    1.00049
+   ],
+   "Sprayer": [
+    1.21609,
+    0.50502
+   ],
+   "Powerbank": [
+    0.82862,
+    0.24473
+   ],
+   "Lighter": [
+    1.06237,
+    0.6693
+   ]
+  },
+  "0.9": {
+   "false_alarm_rate_at_exact_recall": 0.6613,
+   "clean_other_scanner_at_exact_recall": 0.87,
+   "val_threshold": 0.05154307071788689,
+   "test_recall": 0.8885,
+   "false_alarm_rate": 0.5631,
+   "clean_other_scanner": 0.8067
+  },
+  "0.85": {
+   "false_alarm_rate_at_exact_recall": 0.3338,
+   "clean_other_scanner_at_exact_recall": 0.5067,
+   "val_threshold": 0.15417885424341427,
+   "test_recall": 0.838,
+   "false_alarm_rate": 0.2889,
+   "clean_other_scanner": 0.45
+  },
+  "0.8": {
+   "false_alarm_rate_at_exact_recall": 0.1697,
+   "clean_other_scanner_at_exact_recall": 0.2733,
+   "val_threshold": 0.355662997154375,
+   "test_recall": 0.7735,
+   "false_alarm_rate": 0.1115,
+   "clean_other_scanner": 0.1767
+  }
+ },
+ "second_look": {
+  "calibration": {
+   "Gun": [
+    0.87939,
+    1.37651
+   ],
+   "Bullet": [
+    0.93442,
+    1.00618
+   ],
+   "Knife": [
+    0.96046,
+    0.43632
+   ],
+   "Wrench": [
+    0.70127,
+    0.81616
+   ],
+   "Pliers": [
+    1.04613,
+    1.27576
+   ],
+   "Scissors": [
+    0.82418,
+    1.01148
+   ],
+   "Hammer": [
+    0.65975,
+    0.96592
+   ],
+   "Sprayer": [
+    1.1523,
+    0.69218
+   ],
+   "Powerbank": [
+    0.97075,
+    0.39539
+   ],
+   "Lighter": [
+    0.95568,
+    0.83978
+   ]
+  },
+  "0.9": {
+   "false_alarm_rate_at_exact_recall": 0.5701,
+   "clean_other_scanner_at_exact_recall": 0.78,
+   "val_threshold": 0.08488261218771356,
+   "test_recall": 0.8906,
+   "false_alarm_rate": 0.5182,
+   "clean_other_scanner": 0.7267
+  },
+  "0.85": {
+   "false_alarm_rate_at_exact_recall": 0.3065,
+   "clean_other_scanner_at_exact_recall": 0.45,
+   "val_threshold": 0.23881661921294187,
+   "test_recall": 0.8303,
+   "false_alarm_rate": 0.2251,
+   "clean_other_scanner": 0.34
+  },
+  "0.8": {
+   "false_alarm_rate_at_exact_recall": 0.1318,
+   "clean_other_scanner_at_exact_recall": 0.1833,
+   "val_threshold": 0.39990431758983613,
+   "test_recall": 0.7742,
+   "false_alarm_rate": 0.0905,
+   "clean_other_scanner": 0.1133
+  }
+ },
+ "triage": {
+  "low": 0.08488261218771356,
+  "high": 0.6646469995291093,
+  "clear_recall_target": 0.9,
+  "threats": {
+   "clear": 0.1094,
+   "review": 0.256,
+   "alarm": 0.6346
+  },
+  "same_bags_without_the_threat": {
+   "clear": 0.4818,
+   "review": 0.5049,
+   "alarm": 0.0133
+  },
+  "clean_bags_other_scanner": {
+   "clear": 0.2733,
+   "review": 0.71,
+   "alarm": 0.0167
+  }
+ },
+ "relative_change_at_0.9": {
+  "change": -0.1379,
+  "ci95": [
+   -0.2235,
+   -0.0144
+  ]
+ },
+ "relative_change_at_0.85": {
+  "change": -0.0818,
+  "ci95": [
+   -0.2311,
+   0.0526
+  ]
+ },
+ "relative_change_at_0.8": {
+  "change": -0.2233,
+  "ci95": [
+   -0.3458,
+   -0.011
+  ]
+ }
+}

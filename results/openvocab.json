@@ -1,0 +1,65 @@
+{
+ "model": "google/owlv2-base-patch16-ensemble",
+ "images": 200,
+ "owlv2": {
+  "plain": {
+   "prompts": {
+    "Baton": [
+     "a photo of a baton"
+    ],
+    "HandCuffs": [
+     "a photo of handcuffs"
+    ]
+   },
+   "AP50": {
+    "Baton": 0.2408,
+    "HandCuffs": 0.5303
+   },
+   "mAP50": 0.3856,
+   "found_in_top1": {
+    "Baton": 0.53,
+    "HandCuffs": 0.67
+   },
+   "found_in_top5": {
+    "Baton": 0.82,
+    "HandCuffs": 0.93
+   }
+  },
+  "xray": {
+   "prompts": {
+    "Baton": [
+     "an x-ray image of a police baton",
+     "an x-ray image of a long metal stick"
+    ],
+    "HandCuffs": [
+     "an x-ray image of handcuffs",
+     "an x-ray image of two metal rings joined by a chain"
+    ]
+   },
+   "AP50": {
+    "Baton": 0.1787,
+    "HandCuffs": 0.3784
+   },
+   "mAP50": 0.2785,
+   "found_in_top1": {
+    "Baton": 0.51,
+    "HandCuffs": 0.56
+   },
+   "found_in_top5": {
+    "Baton": 0.8,
+    "HandCuffs": 0.94
+   }
+  }
+ },
+ "seconds_per_image": 2.95,
+ "yolo_any_label": {
+  "found_in_top1": {
+   "Baton": 0.2,
+   "HandCuffs": 0.71
+  },
+  "found_in_top5": {
+   "Baton": 0.45,
+   "HandCuffs": 0.92
+  }
+ }
+}

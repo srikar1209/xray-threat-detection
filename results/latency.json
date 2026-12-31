@@ -1,0 +1,15 @@
+{
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+ "cores": 2,
+ "imgsz": 352,
+ "onnx_mb": 10.5,
+ "what": "one bag at a time: resize, model, NMS, calibration, triage",
+ "one_look_ms": {
+  "median": 18.2,
+  "p95": 18.8
+ },
+ "full_service_ms": {
+  "median": 54.1,
+  "p95": 58.5
+ }
+}

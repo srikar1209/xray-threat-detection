@@ -1,0 +1,4 @@
+{
+ "family_text": "One thing does stand out: RT-DETR draws tighter boxes (higher mAP@50:95) after a fifth of the training.",
+ "ov_text": "200 bags. OWLv2 was not trained at all here. We ask it for the item that is really in the bag, so this shows that it can point at a new item, not that it can screen every bag. Special X-ray wording did not help. It needs about 3 seconds per bag on this CPU."
+}

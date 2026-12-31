@@ -1,0 +1,390 @@
+{
+ "val": {
+  "scanners": {
+   "pidray": {
+    "bags": 463,
+    "mAP50": 0.9476,
+    "mAP50_95": 0.7864,
+    "AP50": {
+     "Gun": 1.0,
+     "Bullet": 0.9396,
+     "Knife": 0.7506,
+     "Scissors": 0.9936,
+     "Wrench": 0.9448,
+     "Pliers": 1.0,
+     "Hammer": 0.9981,
+     "Baton": 0.8777,
+     "Handcuffs": 0.9957,
+     "Sprayer": 0.9452,
+     "Lighter": 0.9948,
+     "Powerbank": 0.931
+    }
+   },
+   "sixray": {
+    "bags": 242,
+    "mAP50": 0.8106,
+    "mAP50_95": 0.4631,
+    "AP50": {
+     "Gun": 0.936,
+     "Knife": 0.7943,
+     "Scissors": 0.7513,
+     "Wrench": 0.8001,
+     "Pliers": 0.7714
+    }
+   },
+   "opixray": {
+    "bags": 600,
+    "mAP50": 0.9167,
+    "mAP50_95": 0.4309,
+    "AP50": {
+     "Knife": 0.8487,
+     "Scissors": 0.9847
+    }
+   },
+   "clcxray": {
+    "bags": 842,
+    "mAP50": 0.8236,
+    "mAP50_95": 0.6848,
+    "AP50": {
+     "Knife": 0.973,
+     "Scissors": 0.9596,
+     "Sprayer": 0.4183,
+     "Liquid": 0.9435
+    }
+   },
+   "dvxray": {
+    "bags": 1600,
+    "mAP50": 0.8564,
+    "mAP50_95": 0.6784,
+    "AP50": {
+     "Gun": 0.9728,
+     "Knife": 0.6371,
+     "Scissors": 0.5447,
+     "Wrench": 0.9346,
+     "Pliers": 0.9632,
+     "Hammer": 0.9597,
+     "Screwdriver": 0.9032,
+     "Baton": 0.9455,
+     "Dart": 0.7397,
+     "Firework": 0.9204,
+     "Sprayer": 0.9274,
+     "Lighter": 0.7899,
+     "Powerbank": 0.8955
+    }
+   },
+   "hixray": {
+    "bags": 600,
+    "mAP50": 0.7946,
+    "mAP50_95": 0.4801,
+    "AP50": {
+     "Lighter": 0.183,
+     "Powerbank": 0.9383,
+     "Liquid": 0.9741,
+     "Laptop": 0.9528,
+     "Phone": 0.9588,
+     "Tablet": 0.9354,
+     "Cosmetic": 0.6196
+    }
+   },
+   "pixray": {
+    "bags": 433,
+    "mAP50": 0.9763,
+    "mAP50_95": 0.8467,
+    "AP50": {
+     "Gun": 0.9995,
+     "Knife": 0.935,
+     "Scissors": 0.9852,
+     "Wrench": 0.9861,
+     "Pliers": 1.0,
+     "Hammer": 0.9802,
+     "Screwdriver": 0.9826,
+     "Baton": 0.987,
+     "Dart": 0.9285,
+     "Firework": 0.9579,
+     "Sprayer": 1.0,
+     "Lighter": 0.9604,
+     "Powerbank": 0.9891
+    }
+   }
+  },
+  "classes": {
+   "Gun": {
+    "AP50": 0.9771,
+    "scanners": 4
+   },
+   "Bullet": {
+    "AP50": 0.9396,
+    "scanners": 1
+   },
+   "Knife": {
+    "AP50": 0.8231,
+    "scanners": 6
+   },
+   "Scissors": {
+    "AP50": 0.8698,
+    "scanners": 6
+   },
+   "Wrench": {
+    "AP50": 0.9164,
+    "scanners": 4
+   },
+   "Pliers": {
+    "AP50": 0.9337,
+    "scanners": 4
+   },
+   "Hammer": {
+    "AP50": 0.9793,
+    "scanners": 3
+   },
+   "Screwdriver": {
+    "AP50": 0.9429,
+    "scanners": 2
+   },
+   "Baton": {
+    "AP50": 0.9367,
+    "scanners": 3
+   },
+   "Handcuffs": {
+    "AP50": 0.9957,
+    "scanners": 1
+   },
+   "Dart": {
+    "AP50": 0.8341,
+    "scanners": 2
+   },
+   "Firework": {
+    "AP50": 0.9391,
+    "scanners": 2
+   },
+   "Sprayer": {
+    "AP50": 0.8227,
+    "scanners": 4
+   },
+   "Lighter": {
+    "AP50": 0.7321,
+    "scanners": 4
+   },
+   "Powerbank": {
+    "AP50": 0.9385,
+    "scanners": 4
+   },
+   "Liquid": {
+    "AP50": 0.9588,
+    "scanners": 2
+   },
+   "Laptop": {
+    "AP50": 0.9528,
+    "scanners": 1
+   },
+   "Phone": {
+    "AP50": 0.9588,
+    "scanners": 1
+   },
+   "Tablet": {
+    "AP50": 0.9354,
+    "scanners": 1
+   },
+   "Cosmetic": {
+    "AP50": 0.6196,
+    "scanners": 1
+   }
+  },
+  "mean_over_scanners_mAP50": 0.8582,
+  "mean_over_scanners_mAP50_95": 0.6243,
+  "threat_mAP50": 0.903
+ },
+ "test": {
+  "scanners": {
+   "pidray": {
+    "bags": 1200,
+    "mAP50": 0.9477,
+    "mAP50_95": 0.7827,
+    "AP50": {
+     "Gun": 0.9862,
+     "Bullet": 0.9508,
+     "Knife": 0.9053,
+     "Scissors": 0.995,
+     "Wrench": 0.9847,
+     "Pliers": 1.0,
+     "Hammer": 0.9984,
+     "Baton": 0.97,
+     "Handcuffs": 0.9964,
+     "Sprayer": 0.9321,
+     "Lighter": 0.7302,
+     "Powerbank": 0.9235
+    }
+   },
+   "sixray": {
+    "bags": 467,
+    "mAP50": 0.7572,
+    "mAP50_95": 0.452,
+    "AP50": {
+     "Gun": 0.9714,
+     "Knife": 0.7298,
+     "Scissors": 0.5777,
+     "Wrench": 0.6914,
+     "Pliers": 0.8156
+    }
+   },
+   "opixray": {
+    "bags": 1776,
+    "mAP50": 0.9135,
+    "mAP50_95": 0.4283,
+    "AP50": {
+     "Knife": 0.8461,
+     "Scissors": 0.9808
+    }
+   },
+   "clcxray": {
+    "bags": 1203,
+    "mAP50": 0.8944,
+    "mAP50_95": 0.7354,
+    "AP50": {
+     "Knife": 0.9655,
+     "Scissors": 0.9789,
+     "Sprayer": 0.6937,
+     "Liquid": 0.9396
+    }
+   },
+   "dvxray": {
+    "bags": 2400,
+    "mAP50": 0.8926,
+    "mAP50_95": 0.7074,
+    "AP50": {
+     "Gun": 0.9666,
+     "Knife": 0.6562,
+     "Scissors": 0.6594,
+     "Wrench": 0.9209,
+     "Pliers": 0.9464,
+     "Hammer": 0.9529,
+     "Screwdriver": 0.9021,
+     "Baton": 0.9924,
+     "Dart": 0.8633,
+     "Firework": 0.9698,
+     "Sprayer": 0.951,
+     "Lighter": 0.8615,
+     "Powerbank": 0.9613
+    }
+   },
+   "hixray": {
+    "bags": 2000,
+    "mAP50": 0.7815,
+    "mAP50_95": 0.4516,
+    "AP50": {
+     "Lighter": 0.1976,
+     "Powerbank": 0.9335,
+     "Liquid": 0.8748,
+     "Laptop": 0.9662,
+     "Phone": 0.9638,
+     "Tablet": 0.9299,
+     "Cosmetic": 0.6046
+    }
+   },
+   "pixray": {
+    "bags": 718,
+    "mAP50": 0.9679,
+    "mAP50_95": 0.8221,
+    "AP50": {
+     "Gun": 0.9997,
+     "Knife": 0.9155,
+     "Scissors": 0.9545,
+     "Wrench": 0.9911,
+     "Pliers": 0.9994,
+     "Hammer": 0.9976,
+     "Screwdriver": 0.9244,
+     "Baton": 0.9922,
+     "Dart": 0.9378,
+     "Firework": 0.9397,
+     "Sprayer": 0.9945,
+     "Lighter": 0.9619,
+     "Powerbank": 0.9743
+    }
+   }
+  },
+  "classes": {
+   "Gun": {
+    "AP50": 0.981,
+    "scanners": 4
+   },
+   "Bullet": {
+    "AP50": 0.9508,
+    "scanners": 1
+   },
+   "Knife": {
+    "AP50": 0.8364,
+    "scanners": 6
+   },
+   "Scissors": {
+    "AP50": 0.8577,
+    "scanners": 6
+   },
+   "Wrench": {
+    "AP50": 0.897,
+    "scanners": 4
+   },
+   "Pliers": {
+    "AP50": 0.9403,
+    "scanners": 4
+   },
+   "Hammer": {
+    "AP50": 0.983,
+    "scanners": 3
+   },
+   "Screwdriver": {
+    "AP50": 0.9132,
+    "scanners": 2
+   },
+   "Baton": {
+    "AP50": 0.9849,
+    "scanners": 3
+   },
+   "Handcuffs": {
+    "AP50": 0.9964,
+    "scanners": 1
+   },
+   "Dart": {
+    "AP50": 0.9006,
+    "scanners": 2
+   },
+   "Firework": {
+    "AP50": 0.9547,
+    "scanners": 2
+   },
+   "Sprayer": {
+    "AP50": 0.8928,
+    "scanners": 4
+   },
+   "Lighter": {
+    "AP50": 0.6878,
+    "scanners": 4
+   },
+   "Powerbank": {
+    "AP50": 0.9481,
+    "scanners": 4
+   },
+   "Liquid": {
+    "AP50": 0.9072,
+    "scanners": 2
+   },
+   "Laptop": {
+    "AP50": 0.9662,
+    "scanners": 1
+   },
+   "Phone": {
+    "AP50": 0.9638,
+    "scanners": 1
+   },
+   "Tablet": {
+    "AP50": 0.9299,
+    "scanners": 1
+   },
+   "Cosmetic": {
+    "AP50": 0.6046,
+    "scanners": 1
+   }
+  },
+  "mean_over_scanners_mAP50": 0.8645,
+  "mean_over_scanners_mAP50_95": 0.6256,
+  "threat_mAP50": 0.9126
+ }
+}

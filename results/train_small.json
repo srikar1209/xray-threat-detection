@@ -1,0 +1,46 @@
+{
+ "name": "n512",
+ "model": "yolo11n",
+ "imgsz": 512,
+ "steps": 31809,
+ "batch": 64,
+ "seed": 0,
+ "train_images": 91068,
+ "different_images_used": 90929,
+ "samples": 2035776,
+ "sources": "all",
+ "partial_labels": true,
+ "device": "cuda",
+ "minutes": 200.0,
+ "loss": [
+  31800,
+  1.0966,
+  0.72,
+  1.1036
+ ],
+ "fix": {
+  "name": "n512_fix",
+  "model": "yolo11n",
+  "imgsz": 512,
+  "steps": 1800,
+  "batch": 16,
+  "seed": 0,
+  "train_images": 91068,
+  "different_images_used": 22376,
+  "samples": 28800,
+  "sources": "all",
+  "partial_labels": true,
+  "clean_rule": true,
+  "rare_weight": 0.25,
+  "started_from": "runs/v3/n512/last.pt",
+  "head_only": true,
+  "device": "cpu",
+  "minutes": 25.7,
+  "loss": [
+   1800,
+   1.1208,
+   0.742,
+   1.1165
+  ]
+ }
+}

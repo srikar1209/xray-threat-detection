@@ -1,0 +1,51 @@
+{
+ "test_bags": 9764,
+ "similarity_median": 0.804,
+ "groups": {
+  "least alike": {
+   "bags": 3256,
+   "similarity": 0.735,
+   "mAP50": 0.891,
+   "by_scanner": {
+    "pidray": 0.9761,
+    "sixray": 0.7387,
+    "opixray": 0.928,
+    "clcxray": 0.9736,
+    "dvxray": 0.9702,
+    "hixray": 0.7591,
+    "pixray": 0.9836
+   }
+  },
+  "middle": {
+   "bags": 3255,
+   "similarity": 0.805,
+   "mAP50": 0.8978,
+   "by_scanner": {
+    "pidray": 0.9578,
+    "sixray": 0.8585,
+    "opixray": 0.9456,
+    "clcxray": 0.8901,
+    "dvxray": 0.9428,
+    "hixray": 0.7921,
+    "pixray": 0.9707
+   }
+  },
+  "most alike": {
+   "bags": 3253,
+   "similarity": 0.867,
+   "mAP50": 0.857,
+   "by_scanner": {
+    "pidray": 0.9653,
+    "sixray": 0.7895,
+    "opixray": 0.935,
+    "clcxray": 0.7717,
+    "dvxray": 0.8928,
+    "hixray": 0.7878,
+    "pixray": 0.9763
+   }
+  }
+ },
+ "suspicious_bags": 100,
+ "mAP50_all": 0.8875,
+ "mAP50_without_suspicious": 0.8872
+}

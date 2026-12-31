@@ -1,0 +1,13 @@
+{
+ "bags": 360,
+ "hottest_pixel_on_the_item": {
+  "gradcam": 0.9389,
+  "eigencam": 0.3778,
+  "random": 0.0997
+ },
+ "score_drop_when_covering_10_percent": {
+  "hot": 0.542,
+  "random": 0.1067
+ },
+ "bags_in_cover_test": 342
+}

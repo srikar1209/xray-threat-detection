@@ -1,0 +1,66 @@
+{
+ "calibration_error": {
+  "raw": 0.0658,
+  "calibrated": 0.0155
+ },
+ "low": 0.015303665757223459,
+ "high": 0.5892947448210683,
+ "clear_recall_target": 0.98,
+ "bags_with_threat": {
+  "clear": 0.0117,
+  "review": 0.1284,
+  "alarm": 0.8598,
+  "bags": 5629
+ },
+ "real_item_marked": 0.9508,
+ "clean_bags": {
+  "clear": 0.7458,
+  "review": 0.2269,
+  "alarm": 0.0273,
+  "bags": 1353
+ },
+ "bags_with_threat_by_scanner": {
+  "pidray": {
+   "clear": 0.0109,
+   "review": 0.0536,
+   "alarm": 0.9355,
+   "bags": 1100
+  },
+  "sixray": {
+   "clear": 0.0,
+   "review": 0.1499,
+   "alarm": 0.8501,
+   "bags": 467
+  },
+  "opixray": {
+   "clear": 0.0023,
+   "review": 0.1757,
+   "alarm": 0.8221,
+   "bags": 1776
+  },
+  "clcxray": {
+   "clear": 0.0127,
+   "review": 0.0778,
+   "alarm": 0.9096,
+   "bags": 553
+  },
+  "dvxray": {
+   "clear": 0.0274,
+   "review": 0.2144,
+   "alarm": 0.7581,
+   "bags": 984
+  },
+  "hixray": {
+   "clear": 0.4324,
+   "review": 0.5135,
+   "alarm": 0.0541,
+   "bags": 37
+  },
+  "pixray": {
+   "clear": 0.0,
+   "review": 0.0126,
+   "alarm": 0.9874,
+   "bags": 712
+  }
+ }
+}

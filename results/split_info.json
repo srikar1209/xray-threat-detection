@@ -1,0 +1,66 @@
+{
+ "counts": {
+  "train": {
+   "Gun": 50,
+   "Bullet": 50,
+   "Knife": 200,
+   "Wrench": 200,
+   "Pliers": 200,
+   "Scissors": 200,
+   "Hammer": 200,
+   "Sprayer": 200,
+   "Powerbank": 200,
+   "Lighter": 200,
+   "Baton": 0,
+   "HandCuffs": 0
+  },
+  "val": {
+   "Gun": 40,
+   "Bullet": 40,
+   "Knife": 40,
+   "Wrench": 40,
+   "Pliers": 40,
+   "Scissors": 40,
+   "Hammer": 40,
+   "Sprayer": 40,
+   "Powerbank": 40,
+   "Lighter": 40,
+   "Baton": 0,
+   "HandCuffs": 0
+  },
+  "test": {
+   "Gun": 313,
+   "Bullet": 313,
+   "Knife": 100,
+   "Wrench": 100,
+   "Pliers": 100,
+   "Scissors": 100,
+   "Hammer": 100,
+   "Sprayer": 100,
+   "Powerbank": 100,
+   "Lighter": 100,
+   "Baton": 0,
+   "HandCuffs": 0
+  },
+  "unseen": {
+   "Gun": 0,
+   "Bullet": 0,
+   "Knife": 0,
+   "Wrench": 0,
+   "Pliers": 0,
+   "Scissors": 0,
+   "Hammer": 0,
+   "Sprayer": 0,
+   "Powerbank": 0,
+   "Lighter": 0,
+   "Baton": 373,
+   "HandCuffs": 411
+  }
+ },
+ "n_groups": 418,
+ "leak_check": {
+  "near_duplicates_between_test_and_train": 0,
+  "test_images_with_scan_neighbour_in_train": 0.0421,
+  "same_with_a_random_split": 0.9832
+ }
+}
