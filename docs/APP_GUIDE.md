@@ -1,6 +1,6 @@
 # App guide
 
-Three ways to use the detector. All of them work with the models in this repo, without a GPU and without the training data. Start each one from the repo root:
+Three ways to use the detector. All of them work with the models in this repo, without a GPU and without the training data. The browser page is also [online](https://srikarsetty.us/xray-threat-detection/). Start each one from the repo root:
 
 ```bash
 python -m pip install -r ui/requirements.txt

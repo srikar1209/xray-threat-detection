@@ -2,7 +2,8 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>X-ray bag check</title>
-<link rel="icon" href="data:,">
+<meta name="description" content="Finds threats in baggage X-rays. The model runs inside your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='10' width='24' height='17' rx='3' fill='%231746c8'/%3E%3Cpath d='M12 10V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3' fill='none' stroke='%231746c8' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#10131a);--ink:light-dark(#12151c,#eef0f5);--soft:light-dark(#555c6b,#a6adbd);--line:light-dark(#d9dce3,#2b3140);--metal:light-dark(#1746c8,#7ea1ff);--organic:light-dark(#b85c00,#ffa24d);--alarm:light-dark(#c81e28,#ff6b70);--fill:light-dark(#f2f3f6,#191e29)}
@@ -42,11 +43,12 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
 @media(max-width:820px){.res{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band"><div class="in res"><div><h2>One scanner is not enough</h2>
-<p>The first version learned from one scanner. This one learned from 91,068 bags from seven datasets. Score: mAP@50 on test bags, on the items that both versions know.</p>
+<p>The first version learned from one scanner. This one learned from 91,068 bags from seven datasets, and it is small enough to run in your browser. Score: mAP@50 on test bags, on the items that both versions know.</p>
 <table class="bars"><thead><tr><th scope="col">Scanner</th><th scope="col">First version</th><th scope="col">This version</th><th scope="col">Test bags</th></tr></thead><tbody><tr><th scope="row">PIDray</th><td><i class="a" style="width:calc((100% - 56px) * 0.77)"></i><span>77%</span></td><td><i style="width:calc((100% - 56px) * 0.95)"></i><span>95%</span></td><td>1,200</td></tr><tr><th scope="row">OPIXray</th><td><i class="a" style="width:calc((100% - 56px) * 0.05)"></i><span>5%</span></td><td><i style="width:calc((100% - 56px) * 0.88)"></i><span>88%</span></td><td>1,776</td></tr><tr><th scope="row">CLCXray</th><td><i class="a" style="width:calc((100% - 56px) * 0.26)"></i><span>26%</span></td><td><i style="width:calc((100% - 56px) * 0.87)"></i><span>87%</span></td><td>1,203</td></tr><tr><th scope="row">DvXray</th><td><i class="a" style="width:calc((100% - 56px) * 0.10)"></i><span>10%</span></td><td><i style="width:calc((100% - 56px) * 0.85)"></i><span>85%</span></td><td>2,400</td></tr><tr><th scope="row">SIXray</th><td><i class="a" style="width:calc((100% - 56px) * 0.11)"></i><span>11%</span></td><td><i style="width:calc((100% - 56px) * 0.75)"></i><span>75%</span></td><td>467</td></tr><tr><th scope="row">HiXray</th><td><i class="a" style="width:calc((100% - 56px) * 0.16)"></i><span>16%</span></td><td><i style="width:calc((100% - 56px) * 0.52)"></i><span>52%</span></td><td>2,000</td></tr></tbody></table></div>
 <div><h2>What happens to a bag</h2><p>The limits were set on other bags, before this test.</p>
 <table><thead><tr><th scope="col">Decision</th><th scope="col">Bags with a threat</th><th scope="col">Clean bags</th></tr></thead><tbody>
 <tr><th scope="row">Alarm</th><td>86.0%</td><td>2.7%</td></tr><tr><th scope="row">Review</th><td>12.8%</td><td>22.7%</td></tr><tr><th scope="row">Clear</th><td>1.2%</td><td>74.6%</td></tr></tbody></table>
 <p style="margin-top:18px">So 1.2% of bags with a threat would pass. This is a research demo, not a security product.</p></div></div></section>
 <!--/RESULTS-->
+<footer class="band" style="padding-top:0;color:var(--soft);font-size:14px"><div class="in"><p>By <a href="https://srikarsetty.us" style="color:inherit">Srikar Setty</a>. <a href="https://github.com/srikar1209/xray-threat-detection" style="color:inherit">Code and reports on GitHub</a>. The sample bags come from public research datasets and are for academic, non-commercial use only.</p></div></footer>
 <script src="ort/ort.wasm.min.js"></script><script src="app.js"></script></body></html>

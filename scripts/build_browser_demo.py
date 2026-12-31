@@ -32,7 +32,7 @@ table{{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}}th
 @media(max-width:820px){{.res{{grid-template-columns:minmax(0,1fr)}}}}
 </style>
 <section class="band"><div class="in res"><div><h2>One scanner is not enough</h2>
-<p>The first version learned from one scanner. This one learned from {data["total"]["train"]:,} bags from seven datasets. Score: mAP@50 on test bags, on the items that both versions know.</p>
+<p>The first version learned from one scanner. This one learned from {data["total"]["train"]:,} bags from seven datasets, and it is small enough to run in your browser. Score: mAP@50 on test bags, on the items that both versions know.</p>
 <table class="bars"><thead><tr><th scope="col">Scanner</th><th scope="col">First version</th><th scope="col">This version</th><th scope="col">Test bags</th></tr></thead><tbody>{rows}</tbody></table></div>
 <div><h2>What happens to a bag</h2><p>The limits were set on other bags, before this test.</p>
 <table><thead><tr><th scope="col">Decision</th><th scope="col">Bags with a threat</th><th scope="col">Clean bags</th></tr></thead><tbody>

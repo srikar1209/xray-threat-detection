@@ -2,7 +2,7 @@
 
 Finds guns, knives and other threats in baggage X-rays, and helps decide which bags a person should open. Built by [Srikar Setty](https://github.com/srikar1209), MS student in Data Analytics and Computational Social Science at UMass Amherst.
 
-**Project page:** [srikarsetty.us](https://srikarsetty.us)
+**Live demo:** [srikarsetty.us/xray-threat-detection](https://srikarsetty.us/xray-threat-detection/) (runs the small model in your browser, about 18 MB to load)
 
 ## Motivation
 
@@ -188,11 +188,15 @@ python -m http.server 9000 -d ui/web
 
 Open http://127.0.0.1:9000.
 
-<a href="images/demo.png"><img src="images/demo.png" width="600" alt="The browser page"></a>
+<a href="https://srikarsetty.us/xray-threat-detection/"><img src="images/demo.png" width="600" alt="The browser page"></a>
 
 See [docs/APP_GUIDE.md](docs/APP_GUIDE.md) for the app, the API and the limits.
 
-## Deployment (Docker)
+## Deployment
+
+**Browser page:** [`pages.yml`](.github/workflows/pages.yml) puts `ui/web` online with GitHub Pages after every change. It is only files, so there is no server to pay for or to keep awake.
+
+**API:** runs in Docker.
 
 ```bash
 docker build -t xray .
